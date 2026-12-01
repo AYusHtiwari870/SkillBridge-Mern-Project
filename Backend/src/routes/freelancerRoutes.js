@@ -7,7 +7,11 @@ import {
 } from "../Controllers/freelancerController.js";
 const router = express.Router();
 
-router.post("/active", asyncHandler(authMiddleware), asyncHandler(activeFreelancer));
+router.post(
+  "/active",
+  asyncHandler(authMiddleware),
+  asyncHandler(activeFreelancer),
+);
 router.get("/:id", asyncHandler(getFreelancerProfile));
 
 export default router;

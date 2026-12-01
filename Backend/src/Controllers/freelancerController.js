@@ -31,4 +31,4 @@ const getFreelancerProfile = async (req, res) => {
   return res.send({ success: true, message: "Success", data: freelancerData });
 };
 
-exports = { activeFreelancer, getFreelancerProfile };
+export { activeFreelancer, getFreelancerProfile };

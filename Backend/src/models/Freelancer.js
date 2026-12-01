@@ -3,16 +3,16 @@ import mongoose from "mongoose";
 const freelancerSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
-    bio: { type: string },
-    skills: { type: [string], default: [] },
-    hourlyRate: { type: number, default: 0 },
-    experience: { type: string },
+    bio: { type: String },
+    skills: { type: [String], default: [] },
+    hourlyRate: { type: Number, default: 0 },
+    experience: { type: String },
     projects: {
-      type: [{ title: string, details: string, link: string }],
+      type: [{ title: String, details: String, link: String }],
       default: [],
     },
-    profilePic: string,
-    resume: string,
+    profilePic: { type: String },
+    resume: { type: String },
   },
   { timestamps: true },
 );
