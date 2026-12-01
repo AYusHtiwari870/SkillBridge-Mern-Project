@@ -65,7 +65,7 @@ const login = async (req, res) => {
     expiresIn: process.env.JWT_EXPIRY,
   });
 
-  //   Send token in cokies
+  //   Send token in cookies
   const isProduction = process.env.MODE == "production";
   res.cookie("token", token, {
     maxAge: 7 * 24 * 60 * 60 * 1000,

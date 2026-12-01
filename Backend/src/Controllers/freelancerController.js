@@ -1,0 +1,34 @@
+import FreelancerModel from "../models/Freelancer.js";
+import userModel from "../models/User.js";
+
+const activeFreelancer = async (req, res) => {
+  const { userId, bio, skills, hourlyRate, experience, projects } = req.body;
+  const { profilePic, resume } = req.files;
+  const newFreelancer = new FreelancerModel({
+    user: userId,
+    bio,
+    skills,
+    hourlyRate,
+    experience,
+    projects,
+    profilePic,
+    resume,
+  });
+
+  const newFreelancerData = await newFreelancer.save();
+  await userModel.findByIdAndUpdate(userId, { role: "freelancer" });
+  return res.send({
+    success: true,
+    message: "Freelancer Account Created Successfully",
+    data: newFreelancerData,
+  });
+};
+
+const getFreelancerProfile = async (req, res) => {
+  const freelancerId = req.params.id;
+  const freelancerData =
+    await FreelancerModel.findById(freelancerId).populate("user");
+  return res.send({ success: true, message: "Success", data: freelancerData });
+};
+
+exports = { activeFreelancer, getFreelancerProfile };
