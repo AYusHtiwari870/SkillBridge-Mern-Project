@@ -42,5 +42,5 @@ dotenv --> For accessing varaibles defined in .env files
 bcrypt --> for hashing password
 jsonwebtoken --> 
 cookie-parser --> used to read the cookies coming from backend
-
+multer --> used to handle file uploads from frontend
 auth --> Register, login , logout, me 

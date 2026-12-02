@@ -7,8 +7,11 @@ import connectToDB from "./config/db/connectToDB.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import freelancerRouter from "./routes/freelancerRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js"
 const app = express();
+
 connectToDB(); // connecting to database
+
 // adding global middlewares
 app.use(express.json());
 app.use(cookieParser());
@@ -19,6 +22,9 @@ app.get("/health", (req, res) => {
 
 app.use("/api/v1/auth", authRoutes); // http://
 app.use("/api/v1/freelancer", freelancerRouter);
+app.use("/api/v1/projects", projectRoutes);
+
+
 
 const PORT = process.env.PORT || 4400;
 app.listen(PORT, () => {

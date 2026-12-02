@@ -4,10 +4,11 @@ const projectSchema = new mongoose.Schema(
   {
     client: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
     title: { type: String, required: true },
-    description: { type: string },
-    budget: { type: number, required: true },
+    description: { type: String },
+    budget: { type: Number, required: true },
+    requiredSkills: { type: [String] },
     status: {
-      type: string,
+      type: String,
       enum: ["open", "in-progress", "completed"],
       default: "pending",
     },
@@ -16,3 +17,5 @@ const projectSchema = new mongoose.Schema(
   { timestamps: true },
 );
 const projectModel = mongoose.model("projects", projectSchema);
+
+export default projectModel
