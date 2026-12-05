@@ -1,0 +1,104 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 640px;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.form h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted, #475569);
+}
+
+.heading {
+  margin: 8px 0 0;
+  font-size: 20px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input:not([type="file"]),
+.field textarea {
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.field input:not([type="file"]) {
+  height: 44px;
+  padding-block: 0;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+}
+
+.add,
+.remove,
+.submit {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.add {
+  color: var(--accent, #0f766e);
+  background: #fff;
+  border: 1px dashed var(--accent, #0f766e);
+}
+
+.remove {
+  align-self: flex-start;
+  padding: 0 14px;
+  color: #b91c1c;
+  background: #fff;
+  border: 1px solid #fecaca;
+}
+
+.submit {
+  color: #fff;
+  background: var(--accent, #0f766e);
+  border: 0;
+}

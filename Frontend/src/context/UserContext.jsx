@@ -1,0 +1,44 @@
+import { createContext, useContext, useState } from "react";
+const UserContext = createContext();
+import api from "../api/api";
+
+const UserContextProvider = ({ children }) => {
+  const [user, setuser] = useState(null);
+
+  const login = async (data) => {
+    try {
+      const { email, password } = data;
+      const response = await api.post("/auth/login", { email, password });
+      setuser(response.data.data);
+      return response.data;
+    } catch (err) {
+      return { success: false, message: err.message };
+    }
+  };
+
+  const register = async (data) => {
+    try {
+      const { name, email, password } = data;
+      const response = await api.post("/auth/register", {
+        name,
+        email,
+        password,
+      });
+      return response.data;
+    } catch (err) {
+      return { success: false, message: err.message };
+    }
+  };
+
+  return (
+    <UserContext.Provider value={{ user, setuser, login, register }}>
+      {children}
+    </UserContext.Provider>
+  );
+};
+
+const useUser = () => {
+  const contextData = useContext(UserContext);
+  return contextData;
+};
+export { UserContextProvider, useUser };

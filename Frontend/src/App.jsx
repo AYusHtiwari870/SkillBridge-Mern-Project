@@ -5,17 +5,30 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import FindTalent from "./pages/FindTalent";
+import FindWork from "./pages/FindWork";
+import ProjectDetails from "./pages/ProjectDetails";
+import HowItWorks from "./pages/HowItWorks";
+import { UserContextProvider } from "./context/UserContext";
+import BecomeFreelancer from "./pages/BecomeFreelancer";
 const App = () => {
   return (
-    <BrowserRouter>
-    <Header/>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
-      <Footer/>
-    </BrowserRouter>
+    <UserContextProvider>
+      <BrowserRouter>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/find-work" element={<FindWork />} />
+          <Route path="/project" element={<ProjectDetails />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/find-talent" element={<FindTalent />} />
+          <Route path="/become-freelancer" element={<BecomeFreelancer />} />
+        </Routes>
+        <Footer />
+      </BrowserRouter>
+    </UserContextProvider>
   );
 };
 

@@ -4,6 +4,7 @@ import authMiddleware from "../middleware/authMiddleware.js";
 import {
   activeFreelancer,
   getFreelancerProfile,
+  getAllFreelancer,
 } from "../Controllers/freelancerController.js";
 import upload from "../config/Upload.js";
 
@@ -19,5 +20,6 @@ router.post(
   asyncHandler(activeFreelancer),
 );
 router.get("/:id", asyncHandler(getFreelancerProfile));
+router.get("/", asyncHandler(getAllFreelancer));
 
 export default router;

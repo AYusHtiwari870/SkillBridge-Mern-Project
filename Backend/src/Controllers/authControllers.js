@@ -60,7 +60,12 @@ const login = async (req, res) => {
   }
 
   //  Generate token
-  const userPayload = { userId: userData._id, role: userData.role };
+  const userPayload = {
+    name: userData.name,
+    email: userData.email,
+    userId: userData._id,
+    role: userData.role,
+  };
   const token = jwt.sign(userPayload, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRY,
   });
@@ -74,7 +79,11 @@ const login = async (req, res) => {
     httpOnly: true,
   });
 
-  return res.send({ success: true, message: "Login Successfully" });
+  return res.send({
+    success: true,
+    message: "Login Successfully",
+    data: userPayload,
+  });
 };
 const logout = async (req, res) => {
   res.clearCookie("token");

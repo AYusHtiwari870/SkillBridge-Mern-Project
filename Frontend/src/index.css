@@ -1,0 +1,39 @@
+
+:root {
+  /* Brand */
+  --primary: #0866e8;
+  --primary-hover: #0554c7;
+  --primary-light: #eff6ff;
+
+  /* Backgrounds */
+  --bg-page: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-image: #f8fafc;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  /* Borders */
+  --border: #e5eaf0;
+  --border-input: #d8e0ea;
+  --divider: #edf0f4;
+
+  /* Ratings & alerts */
+  --star: #f59e0b;
+  --star-empty: #d1d5db;
+  --danger: #ef4444;
+
+  /* Effects */
+  --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+   --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --ground: #f8fafc;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+}
+.button{
+  
+}

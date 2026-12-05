@@ -31,4 +31,9 @@ const getFreelancerProfile = async (req, res) => {
   return res.send({ success: true, message: "Success", data: freelancerData });
 };
 
-export { activeFreelancer, getFreelancerProfile };
+const getAllFreelancer=async(req,res)=>{
+  const allFreelancer=await FreelancerModel.find()
+  return res.send({success:true,message:"success",data:allFreelancer})
+}
+
+export { activeFreelancer, getFreelancerProfile,getAllFreelancer };

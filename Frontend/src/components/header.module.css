@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  padding: 14px 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logo::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  -webkit-mask: var(--bridge) center / contain no-repeat;
+  mask: var(--bridge) center / contain no-repeat;
+  --bridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 18c4-10 18-10 22 0'/%3E%3Cpath d='M3 24h22'/%3E%3Cpath d='M9 13v11M19 13v11'/%3E%3C/svg%3E");
+}
+.nav{
+    display: flex;
+    gap: 28px;
+    font-weight: 500;
+}
+.nav a {
+    text-decoration: none;
+}
+.nav a:hover{
+    color: var(--primary-hover);
+}
+.actions{
+    display: flex;
+    gap: 12px;
+}
+button{
+width: 100%;
+height: 49px;
+border: none;
+border-radius: 9px;
+background: #6028d7;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
