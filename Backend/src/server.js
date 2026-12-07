@@ -16,7 +16,7 @@ connectToDB(); // connecting to database
 // adding global middlewares
 app.use(cors({
   origin:process.env.MODE == "development" ? true : process.env.FRONTEND_URL,
-  credential:true 
+  credentials:true 
 }))
 app.use(express.json());
 app.use(cookieParser());

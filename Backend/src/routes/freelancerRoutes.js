@@ -7,14 +7,16 @@ import {
   getAllFreelancer,
 } from "../Controllers/freelancerController.js";
 import upload from "../config/Upload.js";
+import roleCheckMiddleWare from "../middleware/roleCheckMiddleWare.js";
 
 const router = express.Router();
 
 router.post(
   "/active",
   asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleWare("client")),
   upload.fields([
-    { name: "profilepic", maxCount: 1 },
+    { name: "profilePic", maxCount: 1 },
     { name: "resume", maxCount: 1 },
   ]),
   asyncHandler(activeFreelancer),
