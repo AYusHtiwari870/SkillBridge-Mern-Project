@@ -1,0 +1,42 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.imageContainer{
+    height: 50px; 
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+}
+.imageContainer>img{
+    height: 50px;
+    border-radius: 50%;
+}
+.model{
+    background-color: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0px 20px;
+    position: absolute;
+    top: 90px;
+    right: 70px;
+    z-index: 100;
+}
+.model>h3{
+    border-bottom: 1px solid var(--bg-page);
+    padding-bottom: 5px;
+}
+.model>ul{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.model>ul>li{
+    list-style-type: none;
+}

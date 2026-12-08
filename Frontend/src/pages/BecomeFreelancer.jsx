@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./BecomeFreelancer.module.css";
-
+import api from "../api/api";
 const emptyProject = { title: "", details: "", link: "" };
 
 function Field({ label, name, ...props }) {
@@ -42,30 +42,42 @@ const BecomeFreelancer = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const data = new FormData();
     data.append("bio", form.bio);
-    data.append("hourlyRate", form.hourlyRate);
     data.append("experience", form.experience);
     data.append("location", form.location);
     data.append("expertise", form.expertise);
+    if (form.hourlyRate) data.append("hourlyRate", form.hourlyRate);
 
-    // "React, Node" -> ["React", "Node"]
     const skills = form.skills
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
     data.append("skills", JSON.stringify(skills));
 
-    // skip empty project rows
     const filledProjects = projects.filter((p) => p.title.trim());
     data.append("projects", JSON.stringify(filledProjects));
 
     if (profilePic) data.append("profilePic", profilePic);
     if (resume) data.append("resume", resume);
 
-    // TODO: send `data` to your freelancer API
-    console.log(Object.fromEntries(data));
+    console.log(profilePic, resume, [...data]);
+    const response = await api.post("/freelancer/active", data);
+    if (response.data.success) {
+      setForm({
+        bio: "",
+        skills: "",
+        hourlyRate: "",
+        experience: "",
+        location: "",
+        expertise: "",
+      });
+      setProfilePic()
+      setProjects()
+      setResume()
+      alert("Freelancer Profile Created");
+    }
+    console.log(response);
   };
 
   return (
@@ -138,7 +150,7 @@ const BecomeFreelancer = () => {
           <div className={styles.field}>
             <label htmlFor="profilePic">Profile picture</label>
             <input
-            name="profilepic"
+              name="profilepic"
               id="profilePic"
               type="file"
               accept="image/*"
@@ -148,7 +160,7 @@ const BecomeFreelancer = () => {
           <div className={styles.field}>
             <label htmlFor="resume">Resume (PDF)</label>
             <input
-            name="resume"
+              name="resume"
               id="resume"
               type="file"
               accept=".pdf"
@@ -200,7 +212,7 @@ const BecomeFreelancer = () => {
         </button>
 
         <button type="submit" className={styles.submit}>
-          Create profile
+          Become a Freelancer
         </button>
       </form>
     </main>
