@@ -226,7 +226,7 @@ function FindTalent() {
                     <div className={styles.actions}>
                       <strong>₹{freelancer.hourlyRate}/ hr</strong>
                       <Link
-                        to={`/freelancer/${freelancer.id}`}
+                        to={`/freelancer/${freelancer._id}`}
                         className={styles.viewButton}
                       >
                         View Profile
