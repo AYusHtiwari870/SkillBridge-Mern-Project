@@ -72,9 +72,9 @@ const BecomeFreelancer = () => {
         location: "",
         expertise: "",
       });
-      setProfilePic()
-      setProjects()
-      setResume()
+      setProfilePic(null)
+      setProjects([])
+      setResume(null)
       alert("Freelancer Profile Created");
     }
     console.log(response);

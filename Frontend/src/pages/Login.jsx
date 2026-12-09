@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./Login.module.css";
 import { useUser } from "../context/UserContext";
 
@@ -7,7 +7,7 @@ const Login = () => {
   const { login } = useUser();
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
-
+const navigate=useNavigate()
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -18,6 +18,7 @@ const Login = () => {
 
     if (response.success) {
       alert("Login Successfully");
+      navigate("/")
     } else {
       alert(response.message);
     }

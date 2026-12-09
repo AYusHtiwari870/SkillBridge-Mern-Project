@@ -4,7 +4,6 @@ import api from "../api/api";
 
 const UserContextProvider = ({ children }) => {
   const [user, setuser] = useState(null);
-
   const login = async (data) => {
     try {
       const { email, password } = data;
@@ -40,12 +39,23 @@ const UserContextProvider = ({ children }) => {
       console.log(err);
     }
   };
+
+  const logout = async () => {
+    try {
+      const response = await api.post("/auth/logout");
+      console.log(response.data);
+      setuser(null);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   useEffect(() => {
     getMe();
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, setuser, login, register }}>
+    <UserContext.Provider value={{ user, setuser, login, register, logout }}>
       {children}
     </UserContext.Provider>
   );

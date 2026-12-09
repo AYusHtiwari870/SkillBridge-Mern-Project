@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import styles from "./UserAvatar.module.css";
-
+import { useUser } from "../context/UserContext";
+import { Link, useNavigate } from "react-router-dom";
 const UserAvatar = () => {
+  const { user, logout } = useUser();
   const [isshowModel, setShowModel] = useState(false);
+
+  const navigate = useNavigate();
+
   useEffect(() => {
     const toggleShowModel = () => {
       setShowModel(false);
@@ -18,7 +23,8 @@ const UserAvatar = () => {
         className={styles.imageContainer}
         onClick={(e) => {
           e.stopPropagation();
-          setShowModel(!isshowModel)}}
+          setShowModel(!isshowModel);
+        }}
       >
         <img
           src="
@@ -31,9 +37,23 @@ data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAe1BMVEX///
         <div className={styles.model}>
           <h3>Welcome</h3>
           <ul>
-            <li>A</li>
-            <li>B</li>
-            <li>C</li>
+            {user?.role == "client" ? (
+              <li>
+                <Link>My Project</Link>
+              </li>
+            ) : (
+              <li>
+                <Link>My Application</Link>
+              </li>
+            )}
+            <button
+              onClick={() => {
+                logout();
+                navigate("/login");
+              }}
+            >
+              Logout
+            </button>
           </ul>
         </div>
       )}

@@ -1,4 +1,4 @@
-import React, {useState,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -9,7 +9,7 @@ import {
   Clock3,
   BadgeCheck,
 } from "lucide-react";
-import api from "../api/api"
+import api from "../api/api";
 import styles from "./FindTalent.module.css";
 
 const categories = [
@@ -77,19 +77,26 @@ const freelancers = [
 ];
 
 function FindTalent() {
-   const [freelancerData, setFreelancerData] = useState([]);
-   const [loading, setLoading] = useState(false);
+  const [freelancerData, setFreelancerData] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-   const getFreelancers = async () => {
-     const response = await api.get("/freelancer");
-     const data = response.data.data;
-     console.log(data);
-     setLoading(false);
-     setFreelancerData(data);
-   };
-   useEffect(() => {
-     getFreelancers();
-   }, []);
+  const getFreelancers = async () => {
+    const response = await api.get("/freelancer");
+    const data = response.data.data;
+    console.log(data);
+    setLoading(false);
+    setFreelancerData(data);
+  };
+
+  const getProfileImageUrl = (profilePic) => {
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${profilePic}`;
+    console.log(IMAGE_URL)
+    return IMAGE_URL;
+  };
+
+  useEffect(() => {
+    getFreelancers();
+  }, []);
   return (
     <>
       <main className={styles.page}>
@@ -131,7 +138,7 @@ function FindTalent() {
               </div>
 
               <span className={styles.resultCount}>
-                {freelancers.length} freelancers
+                {freelancerData.length} freelancers
               </span>
             </div>
 
@@ -153,7 +160,13 @@ function FindTalent() {
               {freelancerData.map((freelancer) => (
                 <article className={styles.freelancerCard} key={freelancer._id}>
                   <div className={styles.profileTop}>
-                    <div className={styles.avatar}>{freelancer.initials}</div>
+                    <div className={styles.avatar}>
+                      <img
+                        src={getProfileImageUrl(freelancer.profilePic)}
+                        alt={freelancer.user?.name + " 's profile image"}
+                      />
+                      {freelancer.initials}
+                    </div>
 
                     <div className={styles.profileInfo}>
                       <div className={styles.nameRow}>
@@ -165,7 +178,7 @@ function FindTalent() {
 
                       <div className={styles.location}>
                         <MapPin size={14} />
-                        {freelancer.location}
+                        {freelancer.location || "N/A"}
                       </div>
                     </div>
 
@@ -189,13 +202,13 @@ function FindTalent() {
                   <div className={styles.cardFooter}>
                     <div className={styles.stats}>
                       <span>
-                        <Star size={15} className={styles.star} />
-                        {freelancer.rating}
+                        <BriefcaseBusiness size={15} />
+                        Experience: {freelancer.experience} 
                       </span>
 
                       <span>
                         <BriefcaseBusiness size={15} />
-                        {freelancer.projects} projects
+                        {freelancer.projects?.length} projects
                       </span>
 
                       <span
@@ -211,7 +224,7 @@ function FindTalent() {
                     </div>
 
                     <div className={styles.actions}>
-                      <strong>{freelancer.hourlyRate}</strong>
+                      <strong>₹{freelancer.hourlyRate}/ hr</strong>
                       <Link
                         to={`/freelancer/${freelancer.id}`}
                         className={styles.viewButton}

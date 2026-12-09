@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./Register.module.css";
 import { useUser } from "../context/UserContext";
 
@@ -14,7 +14,7 @@ const Register = () => {
     confirm: "",
     agree: false,
   });
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
@@ -34,6 +34,13 @@ const Register = () => {
     const { name, email, password } = form;
     const response = await register({ name, email, password });
     console.log(response);
+    if (response.success){
+      alert("Registered Successfully")
+      navigate("/login")
+    }
+    else{
+      alert("Register Fail")
+    }
   };
 
   return (
