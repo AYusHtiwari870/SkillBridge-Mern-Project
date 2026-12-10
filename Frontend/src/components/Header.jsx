@@ -20,10 +20,10 @@ const Header = () => {
           <UserAvatar />
         ) : (
           <>
-            <Link to="/login" className={styles.button}>
+            <Link to="/login" className={styles.buttonModel}>
               Log In
             </Link>
-            <Link to="/register" className={styles.button1}>
+            <Link to="/register" className={styles.button1Model}>
               Sign Up
             </Link>
           </>

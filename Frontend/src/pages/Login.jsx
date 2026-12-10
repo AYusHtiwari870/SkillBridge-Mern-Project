@@ -26,7 +26,7 @@ const navigate=useNavigate()
 
   return (
     <main className={styles.wrap}>
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} className={styles.formData}>
         <div>
           <h1>Welcome Back</h1>
           <p>Log in to continue to SkillBridge.</p>

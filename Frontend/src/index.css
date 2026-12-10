@@ -1,4 +1,8 @@
-
+*{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
 :root {
   /* Brand */
   --primary: #0866e8;

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import styles from "./FindWork.module.css";
 import api from "../api/api";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
+import AddProjectModel from "../components/AddProjectModel";
 
 const projects = [
   {
@@ -103,6 +104,7 @@ const FindWork = () => {
 
   return (
     <div className={styles.page}>
+      <AddProjectModel/>
       <main className={styles.container}>
         {/* Page Heading */}
         <section className={styles.heading}>
@@ -143,14 +145,9 @@ const FindWork = () => {
         <section className={styles.projectsHeader}>
           <div>
             <h2>Available Projects</h2>
-            <span>Showing 6 projects</span>
+            <span>{projectData.length}</span>
           </div>
-
-          <select defaultValue="latest">
-            <option value="latest">Latest First</option>
-            <option value="budget">Highest Budget</option>
-            <option value="proposals">Fewest Proposals</option>
-          </select>
+          <button className={styles.addProject}>Add Project</button>
         </section>
 
         {/* Project List */}
