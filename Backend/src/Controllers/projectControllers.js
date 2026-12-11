@@ -1,7 +1,8 @@
 import projectModel from "../models/Project.js";
 
 const createProject = async (req, res) => {
-  const { title, description, budget, requiredSkills, deadline } = req.body;
+  const { title, description, budget, requiredSkills, deadline, category } =
+    req.body;
 
   const { userId } = req.user;
   const newProject = new projectModel({
@@ -11,6 +12,7 @@ const createProject = async (req, res) => {
     budget,
     requiredSkills,
     deadline,
+    category,
   });
 
   const newProjectData = await newProject.save();

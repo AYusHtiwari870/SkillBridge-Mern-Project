@@ -1,46 +1,133 @@
 import { X } from "lucide-react";
 import styles from "./AddProjectModel.module.css";
-const AddProjectModel = () => {
+import { useState } from "react";
+import api from "../api/api";
+
+const categories = [
+  "Web Development",
+  "UI/UX Design",
+  "Mobile Development",
+  "Content Writing",
+];
+const AddProjectModel = ({ setIsModelOpen }) => {
+  const [project, setProject] = useState({
+    title: "",
+    description: "",
+    budget: "",
+    category: "",
+    requiredSkills: [],
+    deadline: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setProject({ ...project, [name]: value });
+  };
+  const handelAddSkill = (skill) => {
+    setProject({
+      ...project,
+      requiredSkills: [...project.requiredSkills, skill],
+    });
+  };
+  const removeSkill = (index) => {
+    setProject({
+      ...project,
+      requiredSkills: project.requiredSkills.filter((_, curr) => curr != index),
+    });
+  };
+  const handleModelClose = () => {
+    setIsModelOpen(false);
+  };
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault();
+      const response = await api.post("/projects", project);
+      if (response.ok) {
+        alert("Project Added SuccessFully");
+      }
+    } catch (err) {
+      console.log(err);
+      alert("Some Error Occured");
+    }
+  };
   return (
-    <div className={styles.overlay}>
-      <form action="">
+    <div className={styles.overlay} onClick={handleModelClose} onSubmit={handleSubmit}>
+      <form action="" onClick={(e) => e.stopPropagation()}>
         {/* Form Header */}
         <div className={styles.formHeader}>
           <h1>Add Project</h1>
-          <X />
+          <X onClick={handleModelClose} className={styles.crossButton} />
         </div>
 
         {/* Form Body */}
 
         <div className={styles.modelBody}>
-          <div className={styles.modelRow}>
-            <label htmlFor="">Title</label>
-            <input type="text" />
+          <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
+            <label htmlFor="title">Title</label>
+            <input
+              type="text"
+              placeholder="E.g. An E-commerce Website"
+              id="title"
+              name="title"
+              value={project.title}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
+            <label htmlFor="description">Description</label>
+            <textarea
+              name="description"
+              value={project.description}
+              id="description"
+              placeholder="Enter details about your project..."
+              onChange={handleChange}
+            ></textarea>
           </div>
 
           <div className={styles.modelRow}>
-            <label htmlFor="">Title</label>
-            <input type="text" />
+            <label htmlFor="budget">Budget</label>
+            <input
+              type="Number"
+              placeholder="E.g ₹10000"
+              id="budget"
+              name="budget"
+              onChange={handleChange}
+              value={project.budget}
+            />
           </div>
 
           <div className={styles.modelRow}>
-            <label htmlFor=""></label>
-            <input type="text" />
+            <label htmlFor="category">Category</label>
+            <select
+              name="category"
+              id="category"
+              value={project.category}
+              onChange={handleChange}
+            >
+              <option value="" hidden>
+                Select Category
+              </option>
+              {categories.map((category) => (
+                <option key={category}>{category}</option>
+              ))}
+            </select>
           </div>
 
-          <div className={styles.modelRow}>
-            <label htmlFor=""></label>
-            <input type="text" />
+          <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
+            <label htmlFor="requiredSkills">Required Skills</label>
+            <input type="text" id="requiredSkills" />
           </div>
 
-          <div className={styles.modelRow}>
-            <label htmlFor=""></label>
-            <input type="text" />
-          </div>
-
-          <div className={styles.modelRow}>
-            <label htmlFor=""></label>
-            <input type="text" />
+          <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
+            <label htmlFor="deadline">Deadline</label>
+            <input
+              type="date"
+              id="deadline"
+              name="deadline"
+              value={project.deadline}
+              onChange={handleChange}
+            />
           </div>
         </div>
         <button className={styles.saveProject} type="submit">

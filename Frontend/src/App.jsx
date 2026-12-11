@@ -12,6 +12,7 @@ import HowItWorks from "./pages/HowItWorks";
 import { UserContextProvider } from "./context/UserContext";
 import BecomeFreelancer from "./pages/BecomeFreelancer";
 import FreelancerProfile from "./pages/FreelancerProfile";
+import MyProjects from "./pages/Myproject";
 const App = () => {
   return (
     <UserContextProvider>
@@ -27,6 +28,7 @@ const App = () => {
           <Route path="/find-talent" element={<FindTalent />} />
           <Route path="/become-freelancer" element={<BecomeFreelancer />} />
           <Route path="/freelancer/:id" element={<FreelancerProfile />} />
+          <Route path="/my-project" element={<MyProjects />} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -10,7 +10,7 @@ const projectSchema = new mongoose.Schema(
     requiredSkills: { type: [String] },
     status: {
       type: String,
-      enum: ["open", "in-progress", "completed"],
+      enum: ["pending", "in-progress", "completed"],
       default: "pending",
     },
     deadline: { type: Date },
