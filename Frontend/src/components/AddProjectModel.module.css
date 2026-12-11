@@ -7,7 +7,7 @@
   left: 0px;
   display: flex;
   justify-content: center;
-  align-self: center;
+  align-items: center;
   padding: 40px;
 }
 
@@ -50,12 +50,11 @@
   padding: 0px 5px;
 }
 .saveProject {
-  margin-top: 20px; 
+  margin-top: 20px;
   height: 35px;
   background: #6028d7;
   color: white;
   border-color: #6028d7;
   cursor: pointer;
   border-radius: 7px;
-  padding: 18px;
 }

@@ -5,7 +5,7 @@ const AddProjectModel = () => {
     <div className={styles.overlay}>
       <form action="">
         {/* Form Header */}
-        <div className="styles formHeader">
+        <div className={styles.formHeader}>
           <h1>Add Project</h1>
           <X />
         </div>
@@ -13,6 +13,11 @@ const AddProjectModel = () => {
         {/* Form Body */}
 
         <div className={styles.modelBody}>
+          <div className={styles.modelRow}>
+            <label htmlFor="">Title</label>
+            <input type="text" />
+          </div>
+
           <div className={styles.modelRow}>
             <label htmlFor="">Title</label>
             <input type="text" />
@@ -37,13 +42,10 @@ const AddProjectModel = () => {
             <label htmlFor=""></label>
             <input type="text" />
           </div>
-
-          <div className={styles.modelRow}>
-            <label htmlFor=""></label>
-            <input type="text" />
-          </div>
         </div>
-        <button className={styles.saveProject} type="submit">Save Project</button>
+        <button className={styles.saveProject} type="submit">
+          Save Project
+        </button>
       </form>
     </div>
   );
