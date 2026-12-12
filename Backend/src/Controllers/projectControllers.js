@@ -1,5 +1,5 @@
 import projectModel from "../models/Project.js";
-
+import proposalModel from "../models/Proposal.js"
 const createProject = async (req, res) => {
   const { title, description, budget, requiredSkills, deadline, category } =
     req.body;
@@ -48,11 +48,20 @@ const deleteProject = async (req, res) => {
 };
 const getClientProjects = async (req, res) => {
   const { userId } = req.user;
-  const clientProjects = projectModel.find({ client: userId });
+  const clientProjects = await projectModel.find({ client: userId }).lean();
+  const data = [];
+  for (let clientProject of clientProjects) {
+    const projectId = clientProject._id;
+    const allApplicants = await proposalModel
+      .find({ project: projectId })
+      .populate("freelancer")
+      .lean();
+    data.push({ ...clientProject, applicants: allApplicants });
+  }
   return res.send({
     success: true,
     message: "success",
-    data: clientProjects,
+    data: data,
   });
 };
 const getAllProjects = async (req, res) => {

@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import styles from "./MyProjects.module.css";
 import AddProjectModel from "../components/AddProjectModel";
+import api from "../api/api";
+import { useEffect } from "react";
 
 const projects = [
   {
@@ -97,37 +99,50 @@ const projects = [
 ];
 
 const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
-
+const stats = [
+  {
+    label: "Total projects",
+    value: 3,
+    icon: Layers,
+    color: "accent",
+  },
+  {
+    label: "Pending",
+    value: 1,
+    icon: Clock3,
+    color: "orange",
+  },
+  {
+    label: "In progress",
+    value: 1,
+    icon: TrendingUp,
+    color: "blue",
+  },
+  {
+    label: "Completed",
+    value: 1,
+    icon: CheckCircle2,
+    color: "green",
+  },
+];
 function MyProjects() {
   const [isModelOpen, setIsModelOpen] = useState(false);
+  const [projects, setProjects] = useState([]);
 
-  const stats = [
-    {
-      label: "Total projects",
-      value: 3,
-      icon: Layers,
-      color: "accent",
-    },
-    {
-      label: "Pending",
-      value: 1,
-      icon: Clock3,
-      color: "orange",
-    },
-    {
-      label: "In progress",
-      value: 1,
-      icon: TrendingUp,
-      color: "blue",
-    },
-    {
-      label: "Completed",
-      value: 1,
-      icon: CheckCircle2,
-      color: "green",
-    },
-  ];
-
+  const getProjectData = async () => {
+    try {
+      const response = await api.get("/projects/my-projects");
+      console.log(response);
+      if (response.data.success) {
+        setProjects(response.data?.data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  useEffect(() => {
+    getProjectData();
+  }, []);
   return (
     <div className={styles.page}>
       {isModelOpen && (
