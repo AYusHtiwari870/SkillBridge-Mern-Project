@@ -1,5 +1,5 @@
 import projectModel from "../models/Project.js";
-import proposalModel from "../models/Proposal.js"
+import proposalModel from "../models/Proposal.js";
 const createProject = async (req, res) => {
   const { title, description, budget, requiredSkills, deadline, category } =
     req.body;
@@ -73,10 +73,19 @@ const getAllProjects = async (req, res) => {
   });
 };
 
+const getProjectDetails = async (req, res) => {
+  const { projectId } = req.params;
+  const projectDetails = await projectModel
+    .findById(projectId)
+    .populate("client");
+  return res.send({ success: true, message: "Success", data: projectDetails });
+};
+
 export {
   createProject,
   updateProject,
   deleteProject,
   getClientProjects,
   getAllProjects,
+  getProjectDetails,
 };
