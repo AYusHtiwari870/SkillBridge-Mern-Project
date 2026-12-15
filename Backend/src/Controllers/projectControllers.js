@@ -81,6 +81,24 @@ const getProjectDetails = async (req, res) => {
   return res.send({ success: true, message: "Success", data: projectDetails });
 };
 
+const applyProject = async (req, res) => {
+  const { projectId, bidAmount, completeDays, proposalText } = req.body;
+  const freelancerId=req.user.freelancer._id
+  const proposal = new proposalModel({
+    project: projectId,
+    freelancer: freelancerId,
+    bidAmount,
+    completeDays,
+    proposalText,
+  });
+  const newProposal = await proposal.save();
+  return res.send({
+    success: true,
+    message: "Project Applied SuccessFully",
+    data: newProposal,
+  });
+};
+
 export {
   createProject,
   updateProject,
@@ -88,4 +106,5 @@ export {
   getClientProjects,
   getAllProjects,
   getProjectDetails,
+  applyProject,
 };

@@ -419,6 +419,12 @@
   align-items: center;
   gap: 14px;
 }
+.applicantProfile img{
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
 .avatar {
   display: flex;
