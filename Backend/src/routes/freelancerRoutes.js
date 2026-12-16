@@ -5,6 +5,7 @@ import {
   activeFreelancer,
   getFreelancerProfile,
   getAllFreelancer,
+  getMyApplication,
 } from "../Controllers/freelancerController.js";
 import upload from "../config/Upload.js";
 import roleCheckMiddleWare from "../middleware/roleCheckMiddleWare.js";
@@ -21,7 +22,13 @@ router.post(
   ]),
   asyncHandler(activeFreelancer),
 );
-router.get("/:id", asyncHandler(getFreelancerProfile));
 router.get("/", asyncHandler(getAllFreelancer));
+router.get(
+  "/my-applications",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleWare("freelancer")),
+  asyncHandler(getMyApplication),
+);
+router.get("/:id", asyncHandler(getFreelancerProfile)); // if we have /id in our route make sure it can be at last 
 
 export default router;
