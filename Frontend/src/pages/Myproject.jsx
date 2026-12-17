@@ -147,10 +147,10 @@ function MyProjects() {
     const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
     return IMAGE_URL;
   };
-  const handleAcceptProposal = async (projectId, freelancerId) => {
+  const handleAcceptProposal = async (proposalId, freelancerId) => {
     try {
-      const response = await api.post("/project/accept", {
-        projectId,
+      const response = await api.post("/projects/accept", {
+        proposalId,
         freelancerId,
       });
       if (response.data?.success) {
@@ -159,6 +159,15 @@ function MyProjects() {
     } catch (err) {
       console.log(err);
       alert("error Accepting Proposal");
+    }
+  };
+  const handleMarkProjectComplete = async (projectId) => {
+    try {
+      const response = await api.post("/projects/mark-complete", { projectId });
+      console.log(response);
+    } catch (err) {
+      console.log(err);
+      alert("Some error occured");
     }
   };
   return (
@@ -297,9 +306,18 @@ function MyProjects() {
                     </button>
 
                     {acceptedApplicant && (
-                      <span className={styles.hiredText}>
-                        ✓ Freelancer Hired
-                      </span>
+                      <div className={styles.acceptedApplicantContainer}>
+                        <span className={styles.hiredText}>
+                          ✓ Freelancer Hired
+                        </span>
+
+                        <button
+                          className={styles.markCompleteButton}
+                          onClick={() => handleMarkProjectComplete(project._id)}
+                        >
+                          Mark Completed
+                        </button>
+                      </div>
                     )}
                   </div>
 
@@ -378,8 +396,8 @@ function MyProjects() {
                                   className={styles.acceptBtn}
                                   onClick={() =>
                                     handleAcceptProposal(
-                                      project._id,
                                       applicant._id,
+                                      applicant.freelancer._id,
                                     )
                                   }
                                 >
