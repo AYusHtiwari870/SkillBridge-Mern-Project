@@ -14,6 +14,8 @@ import BecomeFreelancer from "./pages/BecomeFreelancer";
 import FreelancerProfile from "./pages/FreelancerProfile";
 import MyProjects from "./pages/Myproject";
 import MyApplications from "./pages/MyApplication";
+import RoleBasedAccessControl from "./protectedRoutes/RoleBasedAccessControl";
+import LoginAccessRoute from "./protectedRoutes/LoginAccessRoute";
 const App = () => {
   return (
     <UserContextProvider>
@@ -21,16 +23,65 @@ const App = () => {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route
+            path="/login"
+            element={
+              <LoginAccessRoute>
+                <Login />
+              </LoginAccessRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <LoginAccessRoute>
+                <Register />
+              </LoginAccessRoute>
+            }
+          />
           <Route path="/find-work" element={<FindWork />} />
-          <Route path="/project/:projectId" element={<ProjectDetails />} />
+          <Route
+            path="/project/:projectId"
+            element={
+              <RoleBasedAccessControl allowedRoles={["client", "freelancer"]}>
+                <ProjectDetails />
+              </RoleBasedAccessControl>
+            }
+          />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/find-talent" element={<FindTalent />} />
-          <Route path="/become-freelancer" element={<BecomeFreelancer />} />
-          <Route path="/freelancer/:id" element={<FreelancerProfile />} />
-          <Route path="/my-project" element={<MyProjects />} />
-          <Route path="/my-applications" element={<MyApplications/>} />
+          <Route
+            path="/become-freelancer"
+            element={
+              <RoleBasedAccessControl allowedRoles={["client"]}>
+                <BecomeFreelancer />
+              </RoleBasedAccessControl>
+            }
+          />
+          <Route
+            path="/freelancer/:id"
+            element={
+              <RoleBasedAccessControl allowedRoles={["freelancer", "client"]}>
+                <FreelancerProfile />
+              </RoleBasedAccessControl>
+            }
+          />
+          <Route
+            path="/my-project"
+            element={
+              <RoleBasedAccessControl allowedRoles={["client"]}>
+                <MyProjects />
+              </RoleBasedAccessControl>
+            }
+          />
+          <Route
+            path="/my-applications"
+            element={
+              <RoleBasedAccessControl allowedRoles={["freelancer"]}>
+                <MyApplications />
+              </RoleBasedAccessControl>
+            }
+          />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -48,6 +48,16 @@ const AddProjectModel = ({ setIsModelOpen }) => {
       const response = await api.post("/projects", project);
       if (response.ok) {
         alert("Project Added SuccessFully");
+        setProject({
+          title: "",
+          description: "",
+          budget: "",
+          category: "",
+          requiredSkills: [],
+          deadline: "",
+          requiredSkillsCurrent: "",
+        });
+        setIsModelOpen(false);
       }
     } catch (err) {
       console.log(err);
@@ -68,7 +78,11 @@ const AddProjectModel = ({ setIsModelOpen }) => {
       onClick={handleModelClose}
       onSubmit={handleSubmit}
     >
-      <form action="" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
+      <form
+        action=""
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={handleSubmit}
+      >
         {/* Form Header */}
         <div className={styles.formHeader}>
           <h1>Add Project</h1>

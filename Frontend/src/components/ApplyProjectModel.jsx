@@ -1,8 +1,8 @@
 import { X } from "lucide-react";
 import styles from "./ApplyProjectModel.module.css";
 import { useState } from "react";
-import api from "../api/api"
-const ApplyProjectModel = ({projectId, setIsModelOpen }) => {
+import api from "../api/api";
+const ApplyProjectModel = ({ projectId, setIsModelOpen }) => {
   const handleModelClose = () => {
     setIsModelOpen(false);
   };
@@ -18,12 +18,18 @@ const ApplyProjectModel = ({projectId, setIsModelOpen }) => {
   const handleSubmit = async (e) => {
     try {
       e.preventDefault();
-     const response= await api.post("/projects/apply",{
-      projectId,
-      ...applyProjectData,
-      })
-      if(response.data?.success){
-        alert("Project Applied Successfully")
+      const response = await api.post("/projects/apply", {
+        projectId,
+        ...applyProjectData,
+      });
+      if (response.data?.success) {
+        alert("Project Applied Successfully");
+        setApplyProjectData({
+          bidAmount: "",
+          completeDays: "",
+          proposalText: "",
+        });
+        setIsModelOpen(false);
       }
     } catch (err) {
       console.log(err);
@@ -77,7 +83,6 @@ const ApplyProjectModel = ({projectId, setIsModelOpen }) => {
               id="proposalText"
               placeholder="Enter why you are most suitable for this project"
               value={applyProjectData.proposalText}
-             
               onChange={handleChange}
             ></textarea>
           </div>
