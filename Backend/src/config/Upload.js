@@ -1,4 +1,10 @@
 import multer from "multer";
+import fs from "fs";
+
+const uploadsFolferPath = "uploads/";
+if (!fs.existsSync(uploadsFolferPath)) {
+  fs.mkdirSync(uploadsFolferPath);
+}
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
