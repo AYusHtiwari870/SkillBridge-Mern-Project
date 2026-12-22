@@ -84,7 +84,7 @@ const FindWork = () => {
             <h2>Available Projects</h2>
             <span>{projectData.length}</span>
           </div>
-          <button className={styles.addProject}>Add Project</button>
+        
         </section>
 
         {/* Project List */}

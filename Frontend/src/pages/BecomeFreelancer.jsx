@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styles from "./BecomeFreelancer.module.css";
 import api from "../api/api";
+import { useNavigate } from "react-router-dom";
 const emptyProject = { title: "", details: "", link: "" };
 
 function Field({ label, name, ...props }) {
@@ -21,6 +22,9 @@ const BecomeFreelancer = () => {
     location: "",
     expertise: "",
   });
+
+  const navigate = useNavigate();
+
   const [projects, setProjects] = useState([{ ...emptyProject }]);
   const [profilePic, setProfilePic] = useState(null);
   const [resume, setResume] = useState(null);
@@ -72,12 +76,13 @@ const BecomeFreelancer = () => {
         location: "",
         expertise: "",
       });
-      setProfilePic(null)
-      setProjects([])
-      setResume(null)
+      setProfilePic(null);
+      setProjects([]);
+      setResume(null);
       alert("Freelancer Profile Created");
     }
     console.log(response);
+    navigate("/find-work");
   };
 
   return (

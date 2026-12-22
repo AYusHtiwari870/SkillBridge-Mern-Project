@@ -1,6 +1,7 @@
 import FreelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
 import proposalModel from "../models/Proposal.js";
+import refreshToken from "../utils/refreshToken.js";
 
 const activeFreelancer = async (req, res) => {
   const { bio, skills, hourlyRate, experience, projects, location, expertise } =
@@ -20,8 +21,24 @@ const activeFreelancer = async (req, res) => {
     location,
     expertise,
   });
+
   const newFreelancerData = await newFreelancer.save();
-  await userModel.findByIdAndUpdate(userId, { role: "freelancer" });
+
+  const newUserData = await userModel.findByIdAndUpdate(
+    userId,
+    { role: "freelancer" },
+    { returnDocument: "after" },
+  );
+
+  const userPayload = {
+    name: newUserData.name,
+    email: newUserData.email,
+    userId: newUserData._id,
+    role: newUserData.role,
+  };
+
+  refreshToken(userPayload, res);
+
   return res.send({
     success: true,
     message: "Freelancer Account Created Successfully",
@@ -46,8 +63,8 @@ const getMyApplication = async (req, res) => {
   const allApplication = await proposalModel
     .find({ freelancer: freelancerId })
     .populate({
-      path:"project",
-      populate:{path:"client"}
+      path: "project",
+      populate: { path: "client" },
     });
 
   return res.send({ success: true, message: "Success", data: allApplication });

@@ -14,7 +14,7 @@ import {
 import styles from "./ProjectDetails.module.css";
 import api from "../api/api";
 import ApplyProjectModel from "../components/ApplyProjectModel";
-
+import { useUser } from "../context/UserContext";
 const formatBudget = (budget) => {
   if (budget == null) return "Not specified";
 
@@ -47,6 +47,7 @@ const ProjectDetails = () => {
   const [project, setProject] = useState({ requiredSkills: [], client: {} });
   const category = project.category;
   const [isModelOpen, setIsModelOpen] = useState(false);
+  const { user } = useUser();
 
   const getProjectData = async () => {
     try {
@@ -61,6 +62,11 @@ const ProjectDetails = () => {
     }
   };
   const handleApplyProject = () => {
+    const role = user?.role;
+    if (role != "freelancer") {
+      alert("Become Freelancer In Order To Apply");
+      return;
+    }
     setIsModelOpen(true);
   };
   useEffect(() => {
@@ -188,7 +194,11 @@ const ProjectDetails = () => {
                 </div>
               </div>
 
-              <button type="button" className={styles.applyButton} onClick={handleApplyProject}>
+              <button
+                type="button"
+                className={styles.applyButton}
+                onClick={handleApplyProject}
+              >
                 Apply for Project
                 <ArrowLeft className={styles.applyArrow} size={17} />
               </button>

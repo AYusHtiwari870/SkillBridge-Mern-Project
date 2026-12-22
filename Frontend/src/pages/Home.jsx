@@ -37,10 +37,10 @@ export default function Home() {
             skills and land work that fits.
           </p>
           <div className={styles.ctas}>
-            <Link to="/register" className="btn btnPrimary">
+            <Link to="/find-talent" className="btn btnPrimary">
               Hire a freelancer
             </Link>
-            <Link to="/register" className="btn btnOutline">
+            <Link to="/find-work" className="btn btnOutline">
               Find work
             </Link>
           </div>
@@ -102,7 +102,7 @@ export default function Home() {
           <Link
             to="/register"
             className="btn"
-            style={{ color: "#0f766e", background: "#fff" }}
+            style={{ color: "#0f766e", background: "#fff", textDecoration:"none" }}
           >
             Create free account
           </Link>

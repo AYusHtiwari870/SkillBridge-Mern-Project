@@ -35,15 +35,16 @@ data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAe1BMVEX///
       {/* Model */}
       {isshowModel && (
         <div className={styles.model}>
-          <h3>Welcome</h3>
+          <h3>Welcome {user.name} ({user.role})</h3>
           <ul>
             {user?.role == "client" ? (
               <li>
-                <Link>My Project</Link>
+                <Link to="/my-projects">My Project</Link> <br />
+                <Link to="/become-freelancer">Become Freelancer</Link>
               </li>
             ) : (
               <li>
-                <Link>My Application</Link>
+                <Link to="/my-applications">My Application</Link>
               </li>
             )}
             <button
