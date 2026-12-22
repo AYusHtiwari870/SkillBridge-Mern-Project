@@ -4,6 +4,8 @@ import api from "../api/api";
 
 const UserContextProvider = ({ children }) => {
   const [user, setuser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
   const login = async (data) => {
     try {
       const { email, password } = data;
@@ -31,12 +33,15 @@ const UserContextProvider = ({ children }) => {
 
   const getMe = async () => {
     try {
+      setLoading(true);
       const response = await api.get("/auth/me");
       if (response.data.success) {
         setuser(response.data.data);
       }
     } catch (err) {
       console.log(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -55,7 +60,7 @@ const UserContextProvider = ({ children }) => {
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, setuser, login, register, logout }}>
+    <UserContext.Provider value={{ user, setuser, login, register, logout,loading }}>
       {children}
     </UserContext.Provider>
   );
